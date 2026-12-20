@@ -1,0 +1,20 @@
+{
+  "id": "builtin.web-search",
+  "name": "联网搜索",
+  "version": "3.0.1",
+  "category": "builtin",
+  "locked": false,
+  "defaultEnabled": true,
+  "transport": "loopback-http",
+  "routes": [
+    "/vantaloom.plugins.web_search.v1.WebSearchService/"
+  ],
+  "provides": [
+    "web.search",
+    "harness.capability.web-search"
+  ],
+  "optionalInject": [
+    "network.proxy",
+    "vmh.cloud"
+  ]
+}
