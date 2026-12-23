@@ -17,9 +17,9 @@ export function apply(ctx: Context) {
     id: "web-search",
     group: "extensions",
     order: 30,
-    label: t(NS, "plugin.name"),
+    label: () => t(NS, "plugin.name"),
     icon: GlobeIcon,
-    description: t(NS, "page.description"),
+    description: () => t(NS, "page.description"),
     mode: "scroll",
     render: () => <WebSearchSettingsPage />,
   })
