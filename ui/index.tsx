@@ -12,7 +12,7 @@ import { WebSearchSettingsPage } from "./settings-page"
 export const inject = ["ui", "backend"]
 
 export function apply(ctx: Context) {
-  ctx.effect(() => registerMessages(NS, MESSAGES, "builtin.web-search"))
+  ctx.effect(() => registerMessages(NS, MESSAGES))
   ctx.ui.contribute<SettingsPageEntry>(settingsPagesList(SETTINGS_DIALOG_IDS.extensions), {
     id: "web-search",
     group: "extensions",

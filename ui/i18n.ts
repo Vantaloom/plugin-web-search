@@ -3,7 +3,6 @@ export const NS = "web-search"
 export const MESSAGES = {
   zh: {
     "plugin.name": "联网搜索",
-    "plugin.summary": "智能体的联网搜索与读网页",
     "page.description": "选一个搜索渠道，渠道失败就报错，不换渠道",
     "section.channel": "搜索渠道",
     "field.channel": "渠道",
@@ -35,7 +34,6 @@ export const MESSAGES = {
   },
   en: {
     "plugin.name": "Web Search",
-    "plugin.summary": "Web search and page reading for agents",
     "page.description": "Pick one search channel; a failing channel is an error, never switched",
     "section.channel": "Search channel",
     "field.channel": "Channel",

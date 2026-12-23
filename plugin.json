@@ -8,6 +8,13 @@
   "category": "tool",
   "summary": "智能体的联网搜索与读网页",
   "description": "给智能体联网搜索和读网页的工具。在设置里选一个搜索渠道：Tavily 标准形式、博查、Brave、Serper，或必应、DuckDuckGo 搜索引擎。渠道失败会直接报错，不会换渠道。GitHub、Gitee、维基百科等可信来源直接查询，网页正文在本机提取。",
+  "translations": {
+    "en": {
+      "name": "Web search",
+      "summary": "Web search and page reading for agents",
+      "description": "Gives agents the tools to search the web and read pages. Choose a search channel in settings: the standard Tavily form, Bocha, Brave, Serper, or the Bing and DuckDuckGo engines. A failed channel is reported; it never switches to another. Trusted sources such as GitHub, Gitee and Wikipedia are asked directly, and pages are read on this machine."
+    }
+  },
   "permissions": [
     "network"
   ],
