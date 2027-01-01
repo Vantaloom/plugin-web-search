@@ -1,3 +1,5 @@
+#[path = "../../../Vantaloom-ui/sdk/rust/diagnostics.rs"]
+mod diagnostics;
 mod http_server;
 mod kernel_client;
 mod proto;
@@ -19,7 +21,7 @@ use crate::search::{format_results, SearchClient};
 use crate::settings::{SearchError, SettingsStore};
 
 const PLUGIN_ID: &str = "builtin.web-search";
-const PLUGIN_VERSION: &str = "3.0.0";
+const PLUGIN_VERSION: &str = env!("CARGO_PKG_VERSION");
 const SEARCH_TOOL: &str = "vantaloom_web_search";
 const READ_TOOL: &str = "vantaloom_web_read";
 
@@ -139,6 +141,7 @@ impl WebSearchApp {
         let client = match self.build_client() {
             Ok(c) => c,
             Err(e) => {
+                diagnostics::report("web.client", "failed_precondition", "dependency");
                 return Ok(InvokeCapabilityToolResponse {
                     content_text: e.message().to_string(),
                     is_error: true,
@@ -160,6 +163,7 @@ impl WebSearchApp {
             let args: SearchArgs = match serde_json::from_str(&req.arguments_json) {
                 Ok(a) => a,
                 Err(e) => {
+                    diagnostics::report("web.search", "invalid_argument", "syntax_error");
                     return Ok(InvokeCapabilityToolResponse {
                         content_text: format!("invalid arguments: {e}"),
                         is_error: true,
@@ -171,10 +175,13 @@ impl WebSearchApp {
                     content_text: format_results(&args.query, &label, &results),
                     is_error: false,
                 }),
-                Err(e) => Ok(InvokeCapabilityToolResponse {
-                    content_text: format!("搜索失败：{}", e.message()),
-                    is_error: true,
-                }),
+                Err(e) => {
+                    diagnostics::report("web.search", "unavailable", "unknown");
+                    Ok(InvokeCapabilityToolResponse {
+                        content_text: format!("搜索失败：{}", e.message()),
+                        is_error: true,
+                    })
+                }
             }
         } else {
             #[derive(Deserialize, Default)]
@@ -185,6 +192,7 @@ impl WebSearchApp {
             let args: ReadArgs = match serde_json::from_str(&req.arguments_json) {
                 Ok(a) => a,
                 Err(e) => {
+                    diagnostics::report("web.read", "invalid_argument", "syntax_error");
                     return Ok(InvokeCapabilityToolResponse {
                         content_text: format!("invalid arguments: {e}"),
                         is_error: true,
@@ -196,10 +204,13 @@ impl WebSearchApp {
                     content_text: md,
                     is_error: false,
                 }),
-                Err(e) => Ok(InvokeCapabilityToolResponse {
-                    content_text: format!("读网页失败：{e}"),
-                    is_error: true,
-                }),
+                Err(e) => {
+                    diagnostics::report("web.read", "unavailable", "unknown");
+                    Ok(InvokeCapabilityToolResponse {
+                        content_text: format!("读网页失败：{e}"),
+                        is_error: true,
+                    })
+                }
             }
         }
     }
@@ -207,6 +218,7 @@ impl WebSearchApp {
 
 fn main() {
     let env = Arc::new(PluginEnv::from_process(PLUGIN_ID));
+    diagnostics::start(&env.kernel_url, &env.plugin_id, &env.internal_token);
     let kernel = Arc::new(HttpKernelClient::new((*env).clone()));
     let store = SettingsStore::new(&env.data_dir, env.node_id.clone(), kernel.clone(), kernel)
         .unwrap_or_else(|e| {
